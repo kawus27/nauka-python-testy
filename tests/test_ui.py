@@ -34,3 +34,9 @@ def test_plecak_w_koszyku(strona_produktow):
     strona_produktow.dodaj_plecak_do_koszyka()
     koszyk = strona_produktow.przejdz_do_koszyka()
     expect(koszyk.nazwa_produktu).to_have_text("Sauce Labs Backpack")    
+
+def test_usuniecie_z_koszyka(strona_produktow):
+    strona_produktow.dodaj_plecak_do_koszyka()
+    strona_produktow.usun_plecak_z_koszyka()
+    expect(strona_produktow.koszyk_licznik).to_be_hidden()
+
