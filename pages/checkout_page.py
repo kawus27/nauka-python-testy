@@ -12,7 +12,7 @@ class CheckoutPage:
         self.kod_pocztowy = page.locator("[data-test=\"postalCode\"]")
 
     def poczekaj_na_zaladowanie(self):
-        self.tytul_strony.wait_for()
+        self.checkout_info.wait_for()
         
 
     def przejdz_dalej(self):
@@ -21,8 +21,7 @@ class CheckoutPage:
         overview.poczekaj_na_zaladowanie()
         return overview
 
-    def wypelnij_checkout_poprawnie(self, imie, nazwisko, kod_pocztowy):
+    def wypelnij_checkout(self, imie, nazwisko, kod_pocztowy):
         self.imie.fill(imie)
         self.nazwisko.fill(nazwisko)
         self.kod_pocztowy.fill(kod_pocztowy)
-        self.przejdz_dalej

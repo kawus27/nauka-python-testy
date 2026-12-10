@@ -52,7 +52,7 @@ def test_pelny_checkout(strona_produktow):
     koszyk = strona_produktow.przejdz_do_koszyka()
     checkout = koszyk.przejdz_do_checkout()
     expect(checkout.tytul_strony).to_have_text("Checkout: Your Information")
-    checkout.wypelnij_checkout_poprawnie("User", "Testowy", "12345")
+    checkout.wypelnij_checkout("User", "Testowy", "12345")
     overview = checkout.przejdz_dalej()
     expect(overview.header).to_have_text("Checkout: Overview")
     complete = overview.zakoncz()

@@ -8,7 +8,7 @@ class OverviewPage:
         self.finish = page.locator("[data-test=\"finish\"]")
 
     def poczekaj_na_zaladowanie(self):
-            self.header.wait_for()
+            self.finish.wait_for()
     
     def zakoncz(self):
         self.finish.click()
