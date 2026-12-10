@@ -1,12 +1,12 @@
 from playwright.sync_api import Page
 from pages.cart_page import CartPage
+from pages.base_page import BasePage
 
-class InventoryPage:
+class InventoryPage(BasePage):
     def __init__(self, page: Page):
-        self.page = page
+        super().__init__(page)
         self.przycisk_dodaj_plecak = page.locator("[data-test='add-to-cart-sauce-labs-backpack']")
         self.koszyk_licznik = page.locator("[data-test='shopping-cart-badge']")
-        self.tytul_strony = page.locator("[data-test='title']")
         self.ikona_koszyka = page.locator("[data-test='shopping-cart-link']")
         self.przycisk_usun_plecak = page.locator("[data-test=\"remove-sauce-labs-backpack\"]")
 

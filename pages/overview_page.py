@@ -1,9 +1,10 @@
 from playwright.sync_api import Page
 from pages.complete_page import CompletePage
+from pages.base_page import BasePage
 
-class OverviewPage:
+class OverviewPage(BasePage):
     def __init__(self, page: Page):
-        self.page = page
+        super().__init__(page)
         self.header = page.locator("[data-test=\"secondary-header\"]")
         self.finish = page.locator("[data-test=\"finish\"]")
 

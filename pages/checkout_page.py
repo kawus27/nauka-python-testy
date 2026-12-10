@@ -1,10 +1,10 @@
 from playwright.sync_api import Page
 from pages.overview_page import OverviewPage
+from pages.base_page import BasePage
 
-class CheckoutPage:
+class CheckoutPage(BasePage):
     def __init__(self, page: Page):
-        self.page = page
-        self.tytul_strony = page.locator("[data-test=\"title\"]")
+        super().__init__(page)
         self.checkout_info = page.locator(".checkout_info")
         self.przycisk_kontynuuj = page.locator("[data-test=\"continue\"]")
         self.imie = page.locator("[data-test=\"firstName\"]")
