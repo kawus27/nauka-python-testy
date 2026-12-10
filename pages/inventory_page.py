@@ -1,5 +1,4 @@
 from playwright.sync_api import Page
-from pages.cart_page import CartPage
 from pages.base_page import BasePage
 
 class InventoryPage(BasePage):
@@ -13,9 +12,3 @@ class InventoryPage(BasePage):
 
     def usun_plecak_z_koszyka(self):
         self.przycisk_usun_plecak.click()
-
-    def przejdz_do_koszyka(self):
-        self.ikona_koszyka.click()
-        koszyk = CartPage(self.page)
-        koszyk.poczekaj_na_zaladowanie()
-        return koszyk
