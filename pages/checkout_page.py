@@ -10,6 +10,7 @@ class CheckoutPage:
         self.imie = page.locator("[data-test=\"firstName\"]")
         self.nazwisko = page.locator("[data-test=\"lastName\"]")
         self.kod_pocztowy = page.locator("[data-test=\"postalCode\"]")
+        self.error = page.locator("[data-test=\"error\"]")
 
     def poczekaj_na_zaladowanie(self):
         self.checkout_info.wait_for()
@@ -20,6 +21,9 @@ class CheckoutPage:
         overview = OverviewPage(self.page)
         overview.poczekaj_na_zaladowanie()
         return overview
+
+    def kliknij_kontynuuj(self):
+        self.przycisk_kontynuuj.click()
 
     def wypelnij_checkout(self, imie, nazwisko, kod_pocztowy):
         self.imie.fill(imie)
