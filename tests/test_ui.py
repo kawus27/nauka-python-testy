@@ -46,3 +46,14 @@ def test_usuniecie_plecaka_w_koszyku(strona_produktow):
     expect(koszyk.nazwa_produktu).to_have_text("Sauce Labs Backpack")
     koszyk.usun_plecak()
     expect(koszyk.nazwa_produktu).to_be_hidden()
+
+def test_pelny_checkout(strona_produktow):
+    strona_produktow.dodaj_plecak_do_koszyka()
+    koszyk = strona_produktow.przejdz_do_koszyka()
+    checkout = koszyk.przejdz_do_checkout()
+    expect(checkout.tytul_strony).to_have_text("Checkout: Your Information")
+    checkout.wypelnij_checkout_poprawnie("User", "Testowy", "12345")
+    overview = checkout.przejdz_dalej()
+    expect(overview.header).to_have_text("Checkout: Overview")
+    complete = overview.zakoncz()
+    expect(complete.thanks).to_have_text("Thank you for your order!")
